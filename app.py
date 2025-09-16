@@ -14,6 +14,7 @@ with col2:
     subj = st.text_input("Môn học")
 with col3:
     teacher = st.text_input("Giảng viên")
+    
 with col4:
     count = st.number_input("Số buổi", min_value=1, max_value=30, value=1, step=1)
 
