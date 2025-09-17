@@ -1,12 +1,12 @@
 import streamlit as st
 import pandas as pd
 from sche import random_restart_hill_climbing, evaluate, days, cas
-
+# Tiêu đề ứng dụng
 st.title("📅 Xếp lịch Khoa CNTT - ĐH Kiến trúc")
-
+# Bộ nhớ tạm (session_state)
 if "sessions" not in st.session_state:
     st.session_state.sessions = []
-
+# Form nhập dữ liệu
 col1, col2, col3, col4 = st.columns([2, 2, 2, 1])
 with col1:
     cls = st.text_input("Tên lớp")
@@ -17,7 +17,7 @@ with col3:
     
 with col4:
     count = st.number_input("Số buổi", min_value=1, max_value=30, value=1, step=1)
-
+# Thêm buổi học
 if st.button("➕ Thêm buổi học"):
     teacher_count = sum(s[3] for s in st.session_state.sessions if s[2] == teacher) + count
     if teacher_count > 24:
@@ -25,17 +25,17 @@ if st.button("➕ Thêm buổi học"):
     else:
         st.session_state.sessions.append((cls, subj, teacher, count))
         st.success(f"Đã thêm: {cls} - {subj} ({teacher}, {count} buổi)")
-
+# Xóa tất cả buổi học
 if st.button("🗑️ Xóa tất cả"):
     st.session_state.sessions = []
-
+# Hiển thị danh sách buổi học đã nhập
 if st.session_state.sessions:
     st.write("### Danh sách buổi học đã nhập")
     st.table(st.session_state.sessions)
-
+# Tham số cho thuật toán
 iterations = st.number_input("Số lần lặp (iterations)", min_value=100, max_value=20000, value=2000, step=100)
 restarts = st.number_input("Số lần restart", min_value=1, max_value=200, value=20, step=1)
-
+# Sinh lịch học tự động
 if st.button("🔄 Sinh lịch khoa CNTT"):
     if not st.session_state.sessions:
         st.warning("⚠️ Bạn chưa nhập dữ liệu!")
@@ -43,7 +43,7 @@ if st.button("🔄 Sinh lịch khoa CNTT"):
         try:
             best_schedule, score = random_restart_hill_climbing(st.session_state.sessions, restarts, iterations)
             st.success(f"🎯 Điểm đánh giá: {score}")
-
+            # Tạo bảng thời khóa biểu
             data = []
             for ca in cas:
                 row = []
